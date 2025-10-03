@@ -12,6 +12,9 @@ import android.widget.BaseAdapter
 import android.widget.GridView
 import android.widget.ImageView
 import android.widget.TextView
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import androidx.recyclerview.widget.RecyclerView.LayoutManager
 
 class Catalogo : AppCompatActivity() {
 
@@ -24,9 +27,9 @@ class Catalogo : AppCompatActivity() {
         setContentView(R.layout.activity_catalogo)
 
         cargarPeliculas()
-        val gridview: GridView = findViewById(R.id.gridView)
-        adapter = PeliculaAdapter(peliculas,this)
-        gridview.adapter = adapter
+        val recyclerView = findViewById<RecyclerView>(R.id.recyclerview)
+        recyclerView.layoutManager = LinearLayoutManager(this)
+        recyclerView.adapter = AdaptadorPeliculas(peliculas)
 
     }
 
